@@ -5,6 +5,7 @@ class System(Element):
         super().__init__(name,parent)
         self.fibexElementRefs=[]
         self.fibexElementRefConditionals=[]
+        self.clientIdDefinitionSetRefs=[]
         self.softwareComposition=None
         self.rootSoftwareCompositions=[]
     

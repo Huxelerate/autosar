@@ -43,6 +43,8 @@ class SystemParser(EntityParser):
                     self.parseRootSoftwareCompositions(xmlElem,system)
                 elif xmlElem.tag=='ADMIN-DATA':
                     system.adminData=parseAdminDataNode(xmlElem)
+                elif xmlElem.tag=='CLIENT-ID-DEFINITION-SET-REFS':
+                    self.parseClientIdDefinitionSetRefs(xmlElem,system)
                 elif xmlElem.tag=='FIBEX-ELEMENT-REFS':
                     self.parseFibexElementRefs(xmlElem,system)
                 elif xmlElem.tag=='FIBEX-ELEMENTS':
@@ -63,6 +65,13 @@ class SystemParser(EntityParser):
                 rootSwCompositionPrototype = self.parseRootSwCompositionPrototype(xmlElem,system)
                 if rootSwCompositionPrototype is not None:
                     system.rootSoftwareCompositions.append(rootSwCompositionPrototype)        
+            else:
+                handleNotImplementedError(xmlElem.tag)
+
+    def parseClientIdDefinitionSetRefs(self,xmlRoot,system):
+        for xmlElem in xmlRoot.findall('./*'):
+            if xmlElem.tag=='CLIENT-ID-DEFINITION-SET-REF':
+                system.clientIdDefinitionSetRefs.append(parseTextNode(xmlElem))
             else:
                 handleNotImplementedError(xmlElem.tag)
 
